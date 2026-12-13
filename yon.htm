@@ -1,14 +1,28 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>html yonsup</title>
-  </head>
-  <body>
-    <h1>이곳에서 파일 연습합니다</h1>
-    <h3>잘 나올라나</h3>
-    <h4>클로드가 가르쳐 줘서 아주 잘 나와요</h4>
-    <a href="https://www.w3schools.com">Visit W3Schools</a>
-    
-    
-  </body>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>파이썬 실행</title>
+</head>
+<body>
+  <h2>hello.py 실행 결과</h2>
+  <pre id="result">실행 중...</pre>
+
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+  <script>
+    async function main() {
+      const result = document.getElementById("result");
+      result.textContent = "";
+
+      const pyodide = await loadPyodide();
+      pyodide.setStdout({
+        batched: (text) => { result.textContent += text + "\n"; }
+      });
+
+      const code = await (await fetch("hello.py")).text();
+      pyodide.runPython(code);
+    }
+    main();
+  </script>
+</body>
 </html>
