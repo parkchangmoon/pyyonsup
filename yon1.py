@@ -6,7 +6,8 @@ print("오늘 날씨는",end="")
 print(" 비는 안와요")
 mylist=["오렌지","바나나","사과","감귤"]
 x=mylist[1]
-print(x)
+y=mylist[3]
+print(x,"그리고",y)
 
 
 
